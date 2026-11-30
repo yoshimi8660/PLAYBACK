@@ -1,0 +1,563 @@
+body {
+    background-color: #F8F4E9;
+}
+
+/* メインバナー全体 */
+.hero-banner {
+    position: relative;
+    width: 90%;
+    max-width: 900px;
+    height: auto;
+    aspect-ratio: 2.7 / 1;
+    margin: 30px auto;
+    border: 2px solid #24344B;
+    background-color: #FFFFFF;
+    overflow: visible;
+}
+
+/* バナー画像・スライド */
+.banner-slides {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.banner-slide {
+    width: 100%;
+    height: 100%;
+}
+
+.banner-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+/* スライドは通常隠しておく */
+.banner-slide {
+    display: none;
+}
+
+/* activeが付いたスライドだけ表示 */
+.banner-slide.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+}
+
+/* スライドの見出し */
+.banner-slide h2 {
+    margin: 0;
+    color: #24344B;
+    font-size: 32px;
+}
+
+/* 左右の矢印ボタン */
+.banner-prev,
+.banner-next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    background-color: #9BD957;
+    color: #24344B;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.banner-prev {
+    left: 15px;
+}
+
+.banner-next {
+    right: 15px;
+}
+
+/* スマホ版：バナー切り替えボタン */
+@media screen and (max-width: 768px) {
+
+    .banner-prev,
+    .banner-next {
+        width: 28px;
+        height: 28px;
+        font-size: 18px;
+    }
+
+    /* 左ボタン */
+    .banner-prev {
+        left: -25px;
+    }
+
+    /* 右ボタン */
+    .banner-next {
+        right: -25px;
+    }
+
+}
+
+/* ② ジャンル一覧エリア*/
+.genre-area {
+    width: 220px;
+    margin: 30px 0;
+    padding: 15px;
+    background-color: #FFFFFF;
+    border: 2px solid #24344B;
+    border-radius: 20px;
+}
+
+/*迷っている人へ！ボタン*/
+.random-button {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 2px solid #24344B;
+    border-radius: 30px;
+    background-color: #9BD957;
+    color: #24344B;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/*ジャンルボタン一覧*/
+.genre-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/*各ジャンルボタン*/
+.genre-button {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #D8D1C5;
+    border-radius: 30px;
+    background-color: #F8F4E9;
+    color: #24344B;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+/*ボタンにマウスを乗せたとき*/
+.random-button:hover,
+.genre-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* ボタンの動きを滑らかにする */
+.random-button,
+.genre-button {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* クリックしたとき */
+.random-button:active,
+.genre-button:active {
+    transform: translateY(1px);
+    box-shadow: none;
+}
+
+/*スマホ版*/
+@media screen and (max-width: 768px) {
+
+    .genre-area {
+        width: 85%;
+        margin: 20px auto;
+        padding: 12px;
+    }
+
+    .genre-list {
+        flex-direction: row;
+        overflow-x: auto;
+        gap: 10px;
+        padding-bottom: 8px;
+    }
+
+    .genre-button {
+        width: auto;
+        flex: 0 0 auto;
+        white-space: nowrap;
+    }
+}
+
+/* ③　検索エリア */
+.search-area {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-sizing: border-box;
+    width: 100%;
+    padding: 12px 5%;
+    background-color: #F8F4E9;
+}
+
+/* 検索フォーム */
+.search-form {
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 750px;
+    margin: 0 auto;
+    padding: 8px 12px;
+    border: 2px solid #24344B;
+    border-radius: 40px;
+    background-color: #FFFFFF;
+    gap: 10px;
+}
+
+/* 虫眼鏡アイコン */
+.search-icon {
+    color: #24344B;
+    font-size: 26px;
+}
+
+/* 入力欄 */
+.search-form input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #24344B;
+    font-size: 16px;
+}
+
+/* 検索ボタン */
+.search-button {
+    padding: 8px 20px;
+    border: none;
+    border-radius: 30px;
+    background-color: #9BD957;
+    color: #24344B;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* 検索条件 */
+.search-conditions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    max-width: 750px;
+    margin: 8px auto 0;
+}
+
+/* 検索ボタンの動きを滑らかにする */
+.search-button {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* マウスを乗せたとき */
+.search-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* クリックしたとき */
+.search-button:active {
+    transform: translateY(1px);
+    box-shadow: none;
+}
+
+
+/* スマホ版 */
+@media screen and (max-width: 768px) {
+    .search-area {
+        padding: 10px 4%;
+    }
+
+    .search-form {
+        padding: 7px 10px;
+    }
+
+    .search-button {
+        padding: 8px 14px;
+    }
+}
+
+/* ④ ゲーム一覧エリア */
+.game-area {
+    width: 90%;
+    max-width: 900px;
+    margin: 30px auto;
+}
+
+/* 共通：ゲームカード */
+.game-card {
+    width: 150px;
+    flex-shrink: 0;
+    overflow: hidden;
+    border: 3px solid #24344B;
+    border-radius: 6px;
+    background-color: #F8F4E9;
+    box-shadow: 3px 4px 8px rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s;
+}
+
+/* プラットフォームごとのエリア */
+.platform-section {
+    margin-bottom: 35px;
+    padding: 20px;
+    border: 2px solid #24344B;
+    border-radius: 20px;
+    background-color: #FFFFFF;
+}
+
+/* プラットフォーム名 */
+.platform-title {
+    margin: 0 0 20px;
+    color: #24344B;
+    font-size: 22px;
+}
+
+/* ゲームカード一覧 */
+.game-list {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 14px;
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-top: 12px;
+    padding-bottom: 12px;
+    box-sizing: border-box;
+}
+
+/* ゲームカード */
+.game-card {
+    flex: 0 0 150px;
+    min-width: 0;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+/* ゲーム画像の表示部分 */
+.game-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    border: 1px solid #D8D1C5;
+    border-radius: 10px;
+    background-color: #F8F4E9;
+    color: #24344B;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+/* ゲームタイトル */
+.game-title {
+    margin: 10px 0 0;
+    color: #24344B;
+    font-size: 13px;
+    font-weight: bold;
+    line-height: 1.6;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+/* Switch用パッケージ */
+.game-card--switch .game-image {
+    aspect-ratio: 104 / 170;
+}
+
+/* DS・3DS共通パッケージ */
+.game-card--ds .game-image {
+    aspect-ratio: 122 / 135;
+}
+
+/* カード内の画像 */
+.game-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ゲームカードのホバー効果 */
+.game-card {
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.game-card:hover {
+    transform: translateY(-5px) scale(1.05);
+}
+
+/* スマホ版 */
+@media screen and (max-width: 768px) {
+
+    .game-area {
+        width: 92%;
+    }
+
+    .platform-section {
+        padding: 12px;
+    }
+
+    .platform-title {
+        font-size: 18px;
+    }
+
+    .game-list {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+    }
+
+    .game-image {
+        font-size: 11px;
+    }
+}
+
+/* ⑤ジャンル一覧と④ゲーム一覧を横並びにする */
+.content-layout {
+    display: flex;
+    align-items: flex-start;
+    gap: 40px;
+    width: 90%;
+    max-width: 1400px;
+    margin: 30px auto;
+    box-sizing: border-box;
+}
+
+/* ジャンル一覧 */
+.genre-area {
+    flex: 0 0 220px;
+    margin: 0;
+}
+
+/* ゲーム一覧 */
+.game-area {
+    flex: 1;
+    min-width: 0;
+    width: auto;
+    max-width: none;
+    margin: 0;
+}
+
+/* スマホ版 */
+@media screen and (max-width: 768px) {
+    .content-layout {
+        flex-direction: column;
+        width: 92%;
+        gap: 20px;
+    }
+
+    .genre-area,
+    .game-area {
+        width: 100%;
+        flex: none;
+    }
+}
+
+/* ゲームカードにカーソルを合わせたとき */
+@media (hover: hover) and (pointer: fine) {
+
+    .game-card {
+        cursor: pointer;
+        transition: transform 0.2s ease;
+    }
+
+    .game-image {
+        transition:
+            background-color 0.2s ease,
+            border-color 0.2s ease,
+            box-shadow 0.2s ease;
+    }
+
+    .game-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .game-card:hover .game-image {
+        background-color: #EAF6D9;
+        border: 2px solid #9BD957;
+        box-shadow: 0 4px 10px rgba(36, 52, 75, 0.12);
+    }
+}
+
+/* ゲームカードの動きを滑らかにする */
+.game-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* マウスを乗せたとき */
+.game-card:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* クリックしたとき */
+.game-card:active {
+    transform: translateY(1px) scale(0.98);
+    box-shadow: none;
+}
+
+/* もっと見るボタン */
+.more-button {
+    display: block;
+    width: 180px;
+    margin: 20px auto 0;
+    padding: 12px 20px;
+
+    border: 2px solid #24344B;
+    border-radius: 30px;
+
+    background-color: #9BD957;
+    color: #24344B;
+
+    font-size: 15px;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+/* もっと見るボタンの動き */
+.more-button {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* マウスを乗せたとき */
+.more-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* クリックしたとき */
+.more-button:active {
+    transform: translateY(1px);
+    box-shadow: none;
+}
+
+/* ボタン内の矢印 */
+.more-button span {
+    margin-left: 8px;
+    font-size: 18px;
+}
+
+/* PC版：カーソルを合わせたとき */
+@media (hover: hover) and (pointer: fine) {
+    .more-button:hover {
+        background-color: #78B8F4;
+        transform: translateY(-2px);
+    }
+}
+
+
+
+
